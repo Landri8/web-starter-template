@@ -1,0 +1,42 @@
+{
+  "name": "web-starter-v2",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24.14.0 <25"
+  },
+  "scripts": {
+    "dev": "pnpm run build:contracts && pnpm -r --parallel run dev",
+    "dev:frontend": "pnpm run build:contracts && pnpm --filter @starter/frontend... --parallel run dev",
+    "dev:backend": "pnpm run build:contracts && pnpm --filter @starter/backend... --parallel run dev",
+    "build": "pnpm -r run build",
+    "build:contracts": "pnpm --filter @starter/contracts run build",
+    "build:frontend": "pnpm --filter @starter/frontend... run build",
+    "build:backend": "pnpm --filter @starter/backend... run build",
+    "deploy:backend": "pnpm run build:backend && pnpm --filter @starter/backend deploy --prod --force .deploy/backend",
+    "start:backend": "pnpm --filter @starter/backend run start",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "pnpm run build:contracts && eslint . --max-warnings 0",
+    "typecheck": "pnpm run build:contracts && tsc --noEmit && pnpm -r run typecheck",
+    "test": "pnpm run build:contracts && vitest run",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck",
+    "check:target": "node scripts/check-target.ts",
+    "verify": "pnpm run check && pnpm test && pnpm run build",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "build:staging": "pnpm run build:contracts && pnpm --filter @starter/frontend run build:staging"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

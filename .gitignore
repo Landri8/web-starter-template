@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+dist/
+.deploy/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/
