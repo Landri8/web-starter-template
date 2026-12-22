@@ -9,6 +9,14 @@
     "./health": {
       "types": "./dist/common/health.d.ts",
       "default": "./dist/common/health.js"
+    },
+    "./http": {
+      "types": "./dist/common/http.d.ts",
+      "default": "./dist/common/http.js"
+    },
+    "./openapi": {
+      "types": "./dist/common/openapi.d.ts",
+      "default": "./dist/common/openapi.js"
     }
   },
   "scripts": {

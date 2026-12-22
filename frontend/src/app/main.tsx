@@ -1,22 +1,19 @@
-import { healthPath } from '@starter/contracts/health';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { readPublicConfig } from '#shared/config/env.ts';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { AppProviders } from './providers/app-providers.tsx';
+import { createRoutes } from './routes/routes.tsx';
+import '@fontsource-variable/inter';
 import './main.css';
 
-const config = readPublicConfig(import.meta.env);
-document.title = config.name;
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing application root');
-
+const router = createBrowserRouter(createRoutes());
 createRoot(root).render(
   <StrictMode>
-    <main>
-      <span>{config.mode}</span>
-      <h1>{config.name}</h1>
-      <a href={healthPath}>
-        Check API health <span aria-hidden="true">→</span>
-      </a>
-    </main>
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   </StrictMode>,
 );

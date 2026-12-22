@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['{frontend,backend,packages/contracts}/src/**/*.test.{ts,tsx}'],
+    include: [
+      'scripts/**/*.test.ts',
+      '{frontend,backend,packages/contracts}/src/**/*.test.{ts,tsx}',
+    ],
   },
 });

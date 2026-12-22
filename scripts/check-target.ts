@@ -24,6 +24,7 @@ function run(...args: string[]) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+run('run', 'check:architecture');
 run('exec', 'prettier', '--check', directory);
 run('run', 'build:contracts');
 run('exec', 'eslint', directory, '--max-warnings', '0');

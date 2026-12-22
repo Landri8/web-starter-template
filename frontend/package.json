@@ -17,12 +17,22 @@
     "@starter/contracts": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "react-router": "8.5.5",
+    "@tanstack/react-query": "5.108.7",
+    "react-hook-form": "7.93.0",
+    "@hookform/resolvers": "7.0.21",
+    "@fontsource-variable/inter": "5.3.2",
+    "lucide-react": "1.93.0"
   },
   "devDependencies": {
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/user-event": "14.6.15",
+    "axe-core": "4.14.1"
   }
 }

@@ -1,28 +1,71 @@
-body {
+@import '../shared/styles/tokens.css';
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+fieldset {
   margin: 0;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  background: #f5f7f8;
-  color: #162636;
-  font-family: system-ui, sans-serif;
 }
-main {
-  padding: 2rem;
+body {
+  font: 400 var(--text-base)/1.5 var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
 }
-main > span {
-  color: #186257;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.8rem;
+h1,
+h2 {
+  line-height: 1.25;
+  letter-spacing: -0.025em;
   font-weight: 650;
 }
 h1 {
-  margin: 0.3em 0 0.65em;
-  font-size: clamp(2rem, 6vw, 4rem);
-  letter-spacing: -0.055em;
+  font-size: var(--text-title);
+  letter-spacing: -0.044em;
+  font-weight: 700;
+}
+h2 {
+  font-size: var(--text-lg);
+}
+p {
+  color: var(--color-muted);
 }
 a {
-  color: #1753a0;
-  text-underline-offset: 0.26em;
+  color: var(--color-accent);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+fieldset {
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+code {
+  font: var(--text-xs) var(--font-mono);
+  color: var(--color-muted);
+}
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+svg {
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
 }

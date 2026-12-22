@@ -1,0 +1,79 @@
+.grid,
+.stack,
+.form {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.panel {
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.1rem, 2.3vw, 1.75rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.panel h2,
+.row,
+.toolbar,
+.choices,
+.choices fieldset {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.panel h2 svg {
+  color: var(--color-accent);
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.9;
+}
+.form {
+  flex: 1;
+  gap: var(--space-4);
+  align-content: space-between;
+}
+.choices,
+.choices fieldset {
+  gap: var(--space-5);
+  row-gap: var(--space-1);
+}
+.hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.divider {
+  height: 1px;
+  background: var(--color-border);
+}
+.toolbar {
+  justify-content: space-between;
+}
+.swatch {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--space-3);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px rgb(60 65 80 / 12%);
+  width: 1.3rem;
+  height: 1.3rem;
+}
+@media (max-width: 56rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stack,
+  .grid {
+    gap: var(--space-4);
+  }
+}
